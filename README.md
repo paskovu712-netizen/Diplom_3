@@ -16,7 +16,7 @@
 2. Установить зависимости — pip install -r requirements.txt.
 3. Команда для запуска — pytest -v.
 Тесты настроены на драйвер для браузера Chrome по умолчанию.
-Для использования драйвера Firefox использовать команду — pytest -browser=firefox
+Для использования драйвера Firefox использовать команду — pytest --browser=firefox
 4. Для написания тестов используется Selenium WebDriver
 5. Для отчетов по тестированию используется фреймворк Allure.
 6. Просмотр отчета — allure serve reports/allure
