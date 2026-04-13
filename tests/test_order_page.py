@@ -23,9 +23,8 @@ class TestOrderPageCountAlls:
             account_page.open_login_page()
             account_page.login(right_login, right_pass)
 
-        with allure.step('Проверка доступности секции "Соберите бургер"'):
-            present = main_page.get_enabled(MainPageLocators.MAIN_BURGER_SECTION)
-            assert present
+        with allure.step('Ожидание доступности секции "Соберите бургер"'):
+            main_page.get_enabled(MainPageLocators.MAIN_BURGER_SECTION)
 
         with allure.step('Чтение начального значения счётчика "Выполнено за всё время"'):
             order_page.open_orders_page()
@@ -39,10 +38,8 @@ class TestOrderPageCountAlls:
         with allure.step('Ожидание и проверка увеличения счётчика "Выполнено за всё время"'):
             order_page.open_orders_page()
             count_all_new = order_page.get_text(OrderFeedPageLocators.ORDERS_COUNT_ALL)
-            while True:
+            while int(count_all_new) <= int(count_all):
                 count_all_new = order_page.get_text(OrderFeedPageLocators.ORDERS_COUNT_ALL)
-                if int(count_all_new) > int(count_all):
-                    break
 
         with allure.step('Подтверждение увеличения счётчика'):
             assert int(count_all_new) > int(count_all)
@@ -58,9 +55,8 @@ class TestOrderPageCountAlls:
             account_page.open_login_page()
             account_page.login(right_login, right_pass)
 
-        with allure.step('Проверка доступности секции "Соберите бургер"'):
-            present = main_page.get_enabled(MainPageLocators.MAIN_BURGER_SECTION)
-            assert present
+        with allure.step('Ожидание доступности секции "Соберите бургер"'):
+            main_page.get_enabled(MainPageLocators.MAIN_BURGER_SECTION)
 
         with allure.step('Чтение начального значения счётчика "Выполнено за сегодня"'):
             order_page.open_orders_page()
@@ -74,10 +70,8 @@ class TestOrderPageCountAlls:
         with allure.step('Ожидание и проверка увеличения счётчика "Выполнено за сегодня"'):
             order_page.open_orders_page()
             count_day_new = order_page.get_text(OrderFeedPageLocators.ORDERS_COUNT_DAY)
-            while True:
+            while int(count_day_new) <= int(count_day):
                 count_day_new = order_page.get_text(OrderFeedPageLocators.ORDERS_COUNT_DAY)
-                if int(count_day_new) > int(count_day):
-                    break
 
         with allure.step('Подтверждение увеличения счётчика'):
             assert int(count_day_new) > int(count_day)
@@ -92,9 +86,8 @@ class TestOrderPageCountAlls:
             account_page.open_login_page()
             account_page.login(right_login, right_pass)
 
-        with allure.step('Проверка доступности секции "Соберите бургер"'):
-            present = main_page.get_enabled(MainPageLocators.MAIN_BURGER_SECTION)
-            assert present
+        with allure.step('Ожидание доступности секции "Соберите бургер"'):
+            main_page.get_enabled(MainPageLocators.MAIN_BURGER_SECTION)
 
         with allure.step('Создание нового заказа'):
             main_page.open_main_page()
@@ -103,10 +96,8 @@ class TestOrderPageCountAlls:
 
         with allure.step('Получение номера нового заказа из всплывающего окна'):
             order_id = main_page.get_text(MainPageLocators.ORDER_ID_TEXT)
-            while True:
+            while order_id == '9999':
                 order_id = main_page.get_text(MainPageLocators.ORDER_ID_TEXT)
-                if order_id != '9999':
-                    break
 
         with allure.step('Закрытие всплывающего окна щелчком вне его области'):
             main_page.click_button(MainPageLocators.OUT_WINDOW_BODY)

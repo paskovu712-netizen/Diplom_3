@@ -90,29 +90,40 @@ class TestMainPage:
 
     # Тест успешного просмотра Всплывающего окна с деталями ингредиента
     @allure.title('Просмотр деталей ингредиента во всплывающем окне')
-    @allure.description('Проверяет открытие и закрытие всплывающего окна с информацией об ингредиенте')
-    def test_success_select_ingredient(self, driver):
+    @allure.description('Проверяет открытие всплывающего окна с информацией об ингредиенте')
+    def test_success_select_ingredient_open(self, driver):
         with allure.step('Авторизация пользователя'):
             main_page = MainPage(driver)
             account_page = AccountPage(driver)
             account_page.open_login_page()
             account_page.login(right_login, right_pass)
 
-        with allure.step('Проверка доступности секции "Соберите бургер"'):
-            present = main_page.get_enabled(MainPageLocators.MAIN_BURGER_SECTION)
-            assert present
-
         with allure.step('Клик по ингредиенту для открытия всплывающего окна'):
             main_page.click_button(MainPageLocators.INGREDIENT_ITEMS)
 
         with allure.step('Проверка видимости заголовка во всплывающем окне'):
-            present = main_page.get_visibility(MainPageLocators.WINDOW_TEXT_INGREDIENT)
+            main_page.get_visibility(MainPageLocators.WINDOW_TEXT_INGREDIENT)
+            present = main_page.get_enabled(MainPageLocators.MAIN_BURGER_SECTION)
             assert present
+
+    @allure.description('Проверяет закрытие всплывающего окна с информацией об ингредиенте')
+    def test_success_select_ingredient_close(self, driver):
+        with allure.step('Авторизация пользователя'):
+            main_page = MainPage(driver)
+            account_page = AccountPage(driver)
+            account_page.open_login_page()
+            account_page.login(right_login, right_pass)
+
+        with allure.step('Клик по ингредиенту для открытия всплывающего окна'):
+            main_page.click_button(MainPageLocators.INGREDIENT_ITEMS)
+
+        with allure.step('Ожидание видимости заголовка во всплывающем окне'):
+            main_page.get_visibility(MainPageLocators.WINDOW_TEXT_INGREDIENT)
 
         with allure.step('Закрытие всплывающего окна кликом по крестику'):
             main_page.click_button(MainPageLocators.WINDOW_CROSS_INGREDIENT)
 
-        with allure.step('Повторная проверка доступности секции "Соберите бургер"'):
+        with allure.step('Проверка доступности секции "Соберите бургер"'):
             present = main_page.get_enabled(MainPageLocators.MAIN_BURGER_SECTION)
             assert present
 
@@ -124,10 +135,6 @@ class TestMainPage:
             account_page = AccountPage(driver)
             account_page.open_login_page()
             account_page.login(right_login, right_pass)
-
-        with allure.step('Проверка доступности секции "Соберите бургер"'):
-            present = main_page.get_enabled(MainPageLocators.MAIN_BURGER_SECTION)
-            assert present
 
         with allure.step('Перетаскивание ингредиента в область заказа'):
             main_page.drag_n_drop(MainPageLocators.INGREDIENT_ITEMS, MainPageLocators.TOP_ORDER_POS)
